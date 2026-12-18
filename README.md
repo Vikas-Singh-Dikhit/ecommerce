@@ -1,27 +1,50 @@
-# ECommerce
+# Angular 17 E-Commerce Platform
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.2.1.
+> **Modular Full-Featured E-Commerce Web Application** built with **Angular 17**, **TypeScript 5.3**, **Bootstrap 5**, **ngx-translate**, and **Jasmine/Karma** unit tests.
 
-## Development server
+---
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Overview
 
-## Code scaffolding
+A role-based e-commerce frontend organized into dedicated Angular feature modules (`admin`, `customer/buyer`, `customer/seller`, `core`, `shared`) with mock REST API support (`mock-api-data.json`), HTTP interceptor handling, internationalization (`@ngx-translate/core`), and 25 unit test suites.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+---
 
-## Build
+## Key Features
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+- **Buyer Workflows:** Product browsing (`product`), buyer dashboard (`buyer-dashboard`), and checkout (`checkout`).
+- **Seller Workflows:** Seller product & order management (`seller-dashboard`).
+- **Admin Workflows:** Admin login (`admin-login`), admin dashboard (`admin-dashboard`), and user CRUD (`user-crud`).
+- **Core & Shared Infrastructure:** Centralized `ApiService`, `HttpInterceptor`, `AuthGuardService`, `NumberOnlyDirective`, and shared header/footer/404 layouts.
+- **Internationalization & Feedback:** Multi-language support via `@ngx-translate/core` and toast alerts via `ngx-toastr`.
 
-## Running unit tests
+---
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Architecture
 
-## Running end-to-end tests
+```mermaid
+flowchart TB
+    User["Buyer / Seller / Admin"] --> App["Angular 17 App (app.routes.ts)"]
+    App --> Core["CoreModule (ApiService, HttpInterceptor)"]
+    App --> Customer["CustomerModule (Buyer, Seller, Signin/Signup)"]
+    App --> Admin["AdminModule (AdminDashboard, UserCRUD)"]
+    App --> Shared["SharedModule (Guards, Services, Layouts, Directives)"]
+    Core --> MockAPI["mock-api-data.json / REST Backend"]
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+---
 
-## Further help
+## Installation & Running Locally
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```bash
+npm install
+npm start
+```
+Open `http://localhost:4200/`.
+
+### Build & Test
+
+```bash
+npm run build      # Production Angular build
+npm test           # Run Karma/Jasmine unit tests
+```
